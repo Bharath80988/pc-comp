@@ -1,0 +1,65 @@
+# ==============================================================================
+# Django / Python Dependencies & Environment
+# ==============================================================================
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+celerybeat-schedule
+db.sqlite3
+db.sqlite3-journal
+
+# Virtual Environments
+.venv/
+venv/
+ENV/
+env/
+
+# Environment variables (Crucial for hiding secret keys & DB credentials!)
+.env
+.env.local
+
+# Media and Static files uploaded by users or collected by Django
+media/
+staticfiles/
+/static/
+
+# ==============================================================================
+# React / Node Dependencies & Build Files
+# ==============================================================================
+node_modules/
+/npm-debug.log*
+/yarn-error.log*
+/yarn-debug.log*
+
+# Production build outputs
+/frontend/build/
+/frontend/dist/
+
+# React local environment files
+.env.development.local
+.env.test.local
+.env.production.local
+.env.local
+
+# ==============================================================================
+# Operating System & IDE Specific Files
+# ==============================================================================
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDEs/Editors
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp

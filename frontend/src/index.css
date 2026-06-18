@@ -1,0 +1,100 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+@plugin "daisyui/theme" {
+  name: "pcbuilder";
+
+  /* Premium Hardware Palette */
+  --color-primary: #00d2ff;      /* Neon Cyan */
+  --color-secondary: #7928ca;    /* Deep Cyber Purple */
+  --color-accent: #00ffa3;       /* Matrix Green */
+  --color-neutral: #11131e;      /* Matte Black Base */
+
+  /* Backgrounds & Glass Foundations - Dynamic theme variables handle base swaps */
+  --color-base-100: #07080d;     /* Deep Cosmic Black fallback */
+  --color-base-content: #f1f5f9; /* Slate 100 fallback */
+}
+
+/* ==========================================================================
+   GLOBAL LAYOUT & BASELINE STYLES
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+  transition: background-color 0.3s ease;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ==========================================================================
+   ADAPTIVE GLASSMORPHISM SYSTEM (LIGHT vs DARK CONTRAST)
+   ========================================================================== */
+
+/* --- Default Light Mode Variants --- */
+.glass-panel {
+  background: rgba(0, 0, 0, 0.03);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-input {
+  background: rgba(255, 255, 255, 0.7) !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  color: #0f172a !important; /* High-contrast Slate 900 text */
+  border-radius: 0.75rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-input::placeholder {
+  color: #64748b !important; /* Visible Slate 500 placeholders */
+}
+
+
+/* --- Cyber Dark Mode Variants (:root[data-theme="pcbuilder"]) --- */
+:root[data-theme="pcbuilder"] .glass-panel {
+  background: rgba(255, 255, 255, 0.02);
+  border-color: rgba(255, 255, 255, 0.07);
+}
+
+:root[data-theme="pcbuilder"] .glass-input {
+  background: rgba(0, 0, 0, 0.2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  color: #f1f5f9 !important; /* High-contrast light silver text */
+}
+
+:root[data-theme="pcbuilder"] .glass-input::placeholder {
+  color: #475569 !important; /* Subtle dark slate placeholders */
+}
+
+
+/* --- Shared Interactive Utilities --- */
+.glass-input:focus {
+  border-color: rgba(0, 210, 255, 0.5) !important;
+  box-shadow: 0 0 15px rgba(0, 210, 255, 0.15) !important;
+  outline: none;
+}
+
+/* ==========================================================================
+   ANIMATIONS & MOTION rail SEQUENCES
+   ========================================================================== */
+@keyframes float {
+  0%, 100% { 
+    transform: translateY(0px) rotate(0deg); 
+  }
+  50% { 
+    transform: translateY(-12px) rotate(0.5deg); 
+  }
+}
+
+.animate-hardware-float {
+  animation: float 6s ease-in-out infinite;
+}
